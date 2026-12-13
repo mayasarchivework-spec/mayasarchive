@@ -151,7 +151,10 @@ function EnquiryPage() {
 
   return (
     <section className="enquiry-page site-shell">
-      <div className="mobile-page-bar"><a href="/">Home</a><span className="mobile-page-title">Work with me</span><a href="/projects">Projects</a></div>
+      <div className="mobile-page-bar">
+        <div className="mobile-page-nav"><a href="/">Home</a><a href="/projects">Projects</a></div>
+        <span className="mobile-page-title mobile-page-title-work">Work with me</span>
+      </div>
       <a className="back-link reveal" href="/">
         <ArrowLeft size={16} /> Back to archive
       </a>
@@ -259,7 +262,10 @@ function WorkPage() {
 
   return (
     <section className="work-page site-shell">
-      <div className="mobile-page-bar"><a href="/">Home</a><span className="mobile-page-title">Project</span><a href="/work-with-me">Work with me</a></div>
+      <div className="mobile-page-bar">
+        <div className="mobile-page-nav"><a href="/">Home</a><a href="/work-with-me">Work with me</a></div>
+        <span className="mobile-page-title">Project</span>
+      </div>
       <div className="work-page-intro reveal">
         <h1>The<br />Archive.</h1>
         <p>Ideas in progress, shipped work, and experiments that taught me something useful.</p>
