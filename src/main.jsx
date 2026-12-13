@@ -3,19 +3,18 @@ import { createRoot } from 'react-dom/client';
 import { motion } from 'framer-motion';
 import {
   Asterisk,
+  AtSign,
   ArrowLeft,
   ArrowUpRight,
+  Github,
   Instagram,
-  Mail,
   Menu,
   Music2,
   Plus,
-  Sparkles,
-  Star,
 } from 'lucide-react';
 import { Analytics } from '@vercel/analytics/react';
 import './styles.css';
-import { CATEGORIES, CONTACT_URL, featuredProject, profile, projects } from './data';
+import { CATEGORIES, profile, projects } from './data';
 
 function App() {
   const [loaded, setLoaded] = React.useState(false);
@@ -96,14 +95,6 @@ function SiteChrome({ light = false, onDarkBackground = false, showCta = true })
   );
 }
 
-function LogoMark() {
-  return (
-    <span className="logo-mark" aria-hidden="true">
-      <span /><span /><span /><span /><span /><span /><span />
-    </span>
-  );
-}
-
 function HomePage() {
   return (
     <>
@@ -121,6 +112,19 @@ function Hero({ showChrome = false }) {
         <div className="hero-wordmark hero-wordmark-top" aria-hidden="true">Maya's</div>
         <div className="hero-wordmark hero-wordmark-bottom" aria-hidden="true">Archive</div>
         <h1 id="hero-title" className="hero-title">Maya's Archive</h1>
+        <div className="hero-mobile-content">
+          <div className="hero-mobile-actions">
+            <a className="hero-mobile-link" href="/projects">Projects</a>
+            <a className="hero-mobile-link" href="/work-with-me">Work with me</a>
+          </div>
+          <div className="hero-mobile-socials" aria-label="Social links">
+            {profile.links.map((link) => (
+              <a key={link.label} className="hero-social-link" href={link.href} aria-label={link.label} target={link.href.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer">
+                <SocialIcon name={link.icon} />
+              </a>
+            ))}
+          </div>
+        </div>
         <div className="hero-intro-copy">
           <p>{profile.bio}</p>
         </div>
@@ -146,6 +150,7 @@ function EnquiryPage() {
 
   return (
     <section className="enquiry-page site-shell">
+      <div className="mobile-page-bar"><span>Work with me</span><a href="/">Home</a></div>
       <a className="back-link reveal" href="/">
         <ArrowLeft size={16} /> Back to archive
       </a>
@@ -253,6 +258,7 @@ function WorkPage() {
 
   return (
     <section className="work-page site-shell">
+      <div className="mobile-page-bar"><span>Projects</span><a href="/">Home</a></div>
       <div className="work-page-intro reveal">
         <h1>The<br />Archive.</h1>
         <p>Ideas in progress, shipped work, and experiments that taught me something useful.</p>
@@ -260,7 +266,6 @@ function WorkPage() {
       <div className="category-selector reveal delay-1" role="tablist" aria-label="Work categories">
         <button className={activeCategory === 'all' ? 'is-active' : ''} onClick={() => setActiveCategory('all')} role="tab" aria-selected={activeCategory === 'all'}>All work</button>
         {CATEGORIES.map((category) => {
-          const count = projects.filter((project) => project.category === category.id).length;
           return <button key={category.id} className={activeCategory === category.id ? 'is-active' : ''} onClick={() => setActiveCategory(category.id)} role="tab" aria-selected={activeCategory === category.id}>{category.label}</button>
         })}
       </div>
@@ -273,7 +278,7 @@ function WorkPage() {
 
 function ProjectCard({ project, index }) {
   return (
-    <motion.a className={`project-card tone-${project.tone} reveal delay-${(index % 3) + 1}`} href={`/${project.slug}`} whileHover={{ y: -7, scale: 1.008 }} transition={{ type: 'spring', stiffness: 260, damping: 20 }}>
+    <motion.a className={`project-card tone-${project.tone} reveal delay-${(index % 3) + 1}`} href={`/${project.slug}`} whileHover={{ y: -7 }} transition={{ type: 'spring', stiffness: 260, damping: 20 }}>
       <div className="project-card-media"><MediaPreview src={project.thumbnail} title={project.title} /></div>
       <div className="project-card-body">
         <div className="project-card-meta"><span>{project.kicker}</span></div>
@@ -364,21 +369,18 @@ function MediaPreview({ src, title, controls = false, sound = false }) {
 
   if (!src) return null;
   const isMuted = controls ? !sound : true;
-  if (isVideo(src)) return <video ref={videoRef} className={isVerticalVideo ? 'is-vertical-video' : ''} src={src} title={title} autoPlay controls={controls} controlsList="nodownload" disablePictureInPicture muted={isMuted} onLoadedMetadata={(e) => setIsVerticalVideo(e.target.videoHeight > e.target.videoWidth)} />;
+  if (isVideo(src)) return <video ref={videoRef} className={isVerticalVideo ? 'is-vertical-video' : ''} src={src} title={title} autoPlay loop playsInline preload="metadata" controls={controls} controlsList="nodownload" disablePictureInPicture muted={isMuted} onLoadedMetadata={(e) => setIsVerticalVideo(e.target.videoHeight > e.target.videoWidth)} />;
   return <img src={src} alt={title} draggable="false" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()} />;
 }
 
-function isVideo(src) { return /\.(mp4|webm|mov)(\?|$)/i.test(src || ''); }
-
-function ArrowDown({ size = 16 }) { return <ArrowUpRight size={size} className="arrow-down" aria-hidden="true" />; }
-
 function SocialIcon({ name }) {
-  const iconProps = { size: 16, strokeWidth: 1.8, 'aria-hidden': true };
+  const iconProps = { size: 18, strokeWidth: 1.8, 'aria-hidden': true };
   if (name === 'instagram') return <Instagram {...iconProps} />;
-  if (name === 'linkedin') return <Linkedin {...iconProps} />;
   if (name === 'github') return <Github {...iconProps} />;
-  if (name === 'mail') return <Mail {...iconProps} />;
+  if (name === 'threads') return <AtSign {...iconProps} />;
   return <Music2 {...iconProps} />;
 }
+
+function isVideo(src) { return /\.(mp4|webm|mov)(\?|$)/i.test(src || ''); }
 
 createRoot(document.getElementById('root')).render(<App />);

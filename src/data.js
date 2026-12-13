@@ -1,10 +1,7 @@
-export const CONTACT_URL = 'https://wa.me/message/CXY6GG6AUHNRE1';
-
 export const CATEGORIES = [
   { id: 'motion', label: 'Motion design' },
   { id: 'selected-work', label: 'Selected Work' },
 ];
-
 export const profile = {
   name: "Maya's Archive",
   shortName: 'Maya',
@@ -16,8 +13,6 @@ export const profile = {
     { label: 'TikTok', href: 'https://www.tiktok.com/@mayasarchive.zip', icon: 'tiktok' },
     { label: 'threads', href: 'https://www.threads.com/@mayasarchive.zip', icon: 'threads' },
     { label: 'github', href: 'https://github.com/mayasarchivework-spec', icon: 'github' },
-    /*{ label: 'youtube', href: 'https://www.youtube.com/@mayasarchivee', icon: 'youtube' },*/
-    
   ],
 };
 
@@ -55,39 +50,6 @@ export const projects = [
     year: '2026',
     externalUrl: 'https://github.com/mayasarchivework-spec/Sourcd',
   },
- /* {
-    id: '6ixstudio',
-    slug: '6ixstudio',
-    title: '6ixstudio showreel',
-    kicker: 'showreel',
-    category: 'motion',
-    description: '',
-    summary: 'Showreel for 6ixstudio - A creative studio based in italy',
-    thumbnail: '/assets/6Ixstudio.mp4',
-    media: ['/assets/6Ixstudio.mp4'],
-    tools: ['aftereffects, affinity'],
-    skills: ['motion design'],
-    featured: false,
-    tone: 'lavender',
-    externalUrl: 'https://www.6ixstudio.it/',
-    year: '2026',
-  },*/
- /* {
-    id: 'Ikea-ad',
-    slug: 'Ikea-ad',
-    title: 'Ikea Ad',
-    kicker: 'Case study',
-    category: 'motion',
-    description: '',
-    summary: 'concept ad i made for Ikea. short social media ad showcasing motion animations and how ikea helps make your home ideas real.',
-    thumbnail: '/assets/Ikea_Ad.mp4',
-    media: ['/assets/Ikea_Ad.mp4'],
-    tools: ['After Effects, affinity'],
-    skills: ['Motion design'],
-    featured: false,
-    tone: 'lavender',
-    year: '2026',
-  }, */
   {
     id: 'causal',
     slug: 'causal',
@@ -105,55 +67,4 @@ export const projects = [
     tone: 'lavender',
     year: '2026',
   },
-  /*{
-    id: 'edithub',
-    slug: 'edithub',
-    title: 'edithub',
-    kicker: 'Product design',
-    category: 'selected-work',
-    description: '',
-    summary: 'realised a lot of editors want a marketplace to get scenepacks and editing assets so i made one. Concept work.',
-    thumbnail: '/assets/edithub-thumbnail.png',
-    media: ['/assets/edithub-case-study.png'],
-    tools: ['next.js, css'],
-    skills: ['web design, product design'],
-    externalUrl: 'https://github.com/mayasarchivework-spec/edithub-app',
-    featured: false,
-    tone: 'lavender',
-    year: '2026',
-  },*/
- /*{
-    id: 'Quimera',
-    slug: 'Quimera',
-    title: 'Quimera',
-    kicker: 'Brand Assets',
-    category: 'motion',
-    description: '',
-    summary: 'Logo animations i made for the brand identity of quimera',
-    thumbnail: '/assets/Quimera_Animation_2.mp4',
-    media: ['/assets/Quimera_Animation_1.mp4', '/assets/Quimera_Animation_2.mp4' /*'/assets/Quimera_Animation_3.mp4'],
-    tools: ['After Effects, affinity'],
-    skills: ['Motion design, Logo animation'],
-    featured: false,
-    tone: 'lavender',
-    year: '2026',
-  },*/
-  /*{
-    id: 'THE',
-    slug: 'theditingco',
-    title: 'theditingco',
-    kicker: 'web design',
-    category: 'product',
-    description: '',
-    summary: 'Portfolio/website designed for theditingco',
-    thumbnail: '/assets/THE-thumbnail.png',
-    media: ['/assets/the-full-breakdown.png'],
-    tools: ['framer, next.js, css'],
-    skills: ['web design'],
-    externalUrl: 'https://theditingcompany.vercel.app/',
-    featured: false,
-    tone: 'lavender',
-  },*/
 ];
-
-export const featuredProject = projects.find((project) => project.featured) ?? projects[0];
