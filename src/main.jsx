@@ -124,6 +124,7 @@ function Hero({ showChrome = false }) {
               </a>
             ))}
           </div>
+          <p className="hero-mobile-note">this site looks wayy better on desktop</p>
         </div>
         <div className="hero-intro-copy">
           <p>{profile.bio}</p>
@@ -150,7 +151,7 @@ function EnquiryPage() {
 
   return (
     <section className="enquiry-page site-shell">
-      <div className="mobile-page-bar"><span>Work with me</span><a href="/">Home</a></div>
+      <div className="mobile-page-bar"><a href="/">Home</a><span className="mobile-page-title">Work with me</span><a href="/projects">Projects</a></div>
       <a className="back-link reveal" href="/">
         <ArrowLeft size={16} /> Back to archive
       </a>
@@ -258,7 +259,7 @@ function WorkPage() {
 
   return (
     <section className="work-page site-shell">
-      <div className="mobile-page-bar"><span>Projects</span><a href="/">Home</a></div>
+      <div className="mobile-page-bar"><a href="/">Home</a><span className="mobile-page-title">Project</span><a href="/work-with-me">Work with me</a></div>
       <div className="work-page-intro reveal">
         <h1>The<br />Archive.</h1>
         <p>Ideas in progress, shipped work, and experiments that taught me something useful.</p>
@@ -357,19 +358,35 @@ function Footer() {
 function MediaPreview({ src, title, controls = false, sound = false }) {
   const videoRef = React.useRef(null);
   const [isVerticalVideo, setIsVerticalVideo] = React.useState(false);
+  const isMuted = controls ? !sound : true;
+
   React.useEffect(() => {
-    if (!videoRef.current) return;
+    if (!isVideo(src) || !videoRef.current) return;
     const video = videoRef.current;
-    const play = () => video.play().catch(() => {});
+    const play = () => {
+      video.muted = isMuted;
+      video.defaultMuted = isMuted;
+      video.playsInline = true;
+      video.play().catch(() => {});
+    };
+
     play();
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => entry.isIntersecting && play()), { threshold: 0.15 });
+    video.addEventListener('loadeddata', play);
+    video.addEventListener('canplay', play);
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) play();
+      else if (!controls) video.pause();
+    }), { threshold: 0.15 });
     observer.observe(video);
-    return () => observer.disconnect();
-  }, [src]);
+    return () => {
+      video.removeEventListener('loadeddata', play);
+      video.removeEventListener('canplay', play);
+      observer.disconnect();
+    };
+  }, [controls, isMuted, src]);
 
   if (!src) return null;
-  const isMuted = controls ? !sound : true;
-  if (isVideo(src)) return <video ref={videoRef} className={isVerticalVideo ? 'is-vertical-video' : ''} src={src} title={title} autoPlay loop playsInline preload="metadata" controls={controls} controlsList="nodownload" disablePictureInPicture muted={isMuted} onLoadedMetadata={(e) => setIsVerticalVideo(e.target.videoHeight > e.target.videoWidth)} />;
+  if (isVideo(src)) return <video ref={videoRef} className={isVerticalVideo ? 'is-vertical-video' : ''} src={src} title={title} autoPlay loop playsInline preload={controls ? 'metadata' : 'auto'} controls={controls} controlsList="nodownload" disablePictureInPicture muted={isMuted} defaultMuted={isMuted} onLoadedMetadata={(e) => setIsVerticalVideo(e.target.videoHeight > e.target.videoWidth)} />;
   return <img src={src} alt={title} draggable="false" onContextMenu={(event) => event.preventDefault()} onDragStart={(event) => event.preventDefault()} />;
 }
 
