@@ -83,16 +83,14 @@ function SiteChrome({ light = false, onDarkBackground = false, showCta = true })
           <a href="/projects">projects</a>
         </nav>
         <div className="header-actions">
-          {showCta && <a className="button button-light header-cta" href="/work-with-me">
-            Work with me <ArrowUpRight size={15} aria-hidden="true" />
-          </a>}
+          {showCta && <a className="header-cta" href="/work-with-me">Work with me</a>}
           <button className="menu-toggle" type="button" aria-expanded={menuOpen} aria-label="Toggle navigation" onClick={() => setMenuOpen((value) => !value)}>
             {menuOpen ? <Plus size={20} className="close-icon" /> : <Menu size={20} />}
           </button>
         </div>
       </div>
       <div className="mobile-nav">
-        <a href="/projects" onClick={() => setMenuOpen(false)}>projects <ArrowUpRight size={14} /></a>
+        <a href="/projects" onClick={() => setMenuOpen(false)}>projects</a>
       </div>
     </header>
   );
@@ -119,12 +117,11 @@ function Hero({ showChrome = false }) {
   return (
     <section className="hero" aria-labelledby="hero-title">
       {showChrome && <SiteChrome light />}
-      <div className="hero-inner site-shell">
+      <div className="hero-inner">
         <div className="hero-wordmark hero-wordmark-top" aria-hidden="true">Maya's</div>
         <div className="hero-wordmark hero-wordmark-bottom" aria-hidden="true">Archive</div>
         <h1 id="hero-title" className="hero-title">Maya's Archive</h1>
-        <div className="hero-intro-card">
-          <span className="hero-card-label">A small introduction</span>
+        <div className="hero-intro-copy">
           <p>{profile.bio}</p>
         </div>
       </div>
@@ -235,34 +232,16 @@ function FeaturedProject({ project, placement }) {
 }
 
 function AboutCard() {
-  const [isVisible, setIsVisible] = React.useState(false);
-  const cardRef = React.useRef(null);
-
-  React.useEffect(() => {
-    const card = cardRef.current;
-    if (!card) return undefined;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        setIsVisible(true);
-        observer.disconnect();
-      }
-    }, { threshold: 0.25 });
-    observer.observe(card);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <section className={`about-section reveal delay-2 ${isVisible ? 'is-visible' : ''}`} id="about" ref={cardRef}>
-      <div className="about-copy">
-        <span className="card-kicker">About me</span>
-        <h3>bringing my ideas to <em>life.</em></h3>
-        <p>Hey!, I'm Muna. I'm a self-taught motion and product designer who brings static ideas to life. By day, I craft high-energy, 2D motion graphics that stop the scroll. By night, motion design becomes my playground and i design softwares and tools that i wished existed</p>
-        <a className="text-link" href="/projects">View my work <ArrowUpRight size={15} /></a>
+    <section className="about-section reveal delay-2" id="about">
+      <div className="about-media" aria-label="About Maya placeholder image">
+        <div className="about-media-frame">
+          <img src="/assets/about-placeholder.png" alt="About Maya placeholder" draggable="false" />
+        </div>
       </div>
-      <div className="about-curve" aria-hidden="true">
-        <svg viewBox="0 0 260 430" role="presentation">
-          <path d="M230 0 C34 52 28 156 154 210 C260 255 248 353 30 430" />
-        </svg>
+      <div className="about-copy">
+        <h2>About me</h2>
+        <p>Hey! I’m Muna — a self-taught motion and product designer who brings static ideas to life. I make high-energy 2D motion graphics, thoughtful digital products and the tools I wish existed.</p>
       </div>
     </section>
   );
@@ -358,10 +337,12 @@ function Footer() {
     <footer className="site-footer">
       <div className="footer-inner site-shell">
         <div className="footer-topline"><span>Have a good idea?</span><a href="/work-with-me">Let's make it real <ArrowUpRight size={16} /></a></div>
-        <div className="footer-socials"><span className="section-label"></span><div>{profile.links.map((link) => <a key={link.label} href={link.href} target={link.href.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer">{link.label}</a>)}</div></div>
+        <div className="footer-meta-row">
+          <div className="footer-copyright">Maya's Archive © 2026</div>
+          <div className="footer-socials"><div>{profile.links.map((link) => <a key={link.label} href={link.href} target={link.href.startsWith('mailto') ? undefined : '_blank'} rel="noopener noreferrer">{link.label}</a>)}</div></div>
+        </div>
         <div className="footer-lockup">
           <div className="footer-word">Maya's Archive</div>
-          <div className="footer-bottom"><span>Maya's Archive © 2026</span></div>
         </div>
       </div>
     </footer>
