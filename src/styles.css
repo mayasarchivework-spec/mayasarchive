@@ -193,8 +193,8 @@ main { min-height: 60vh; overflow: clip; }
 .footer-meta-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; padding: 34px 0 0; }
 .footer-copyright { color: rgba(245,241,236,0.72); font-family: 'DM Mono', monospace; font-size: 0.6rem; line-height: 1.35; text-transform: uppercase; }
 .footer-socials { display: block; padding: 0; }.footer-socials .section-label { display: none; }.footer-socials > div { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 14px 24px; }.footer-socials a { position: relative; font-family: 'DM Mono', monospace; font-size: 0.65rem; text-transform: uppercase; }
-.footer-lockup { display: block; padding-top: clamp(78px, 10vw, 160px); overflow: hidden; }
-.footer-word { width: max-content; margin: 0 auto -0.08em; color: var(--text); font-size: clamp(5rem, 19vw, 18rem); font-weight: 900; letter-spacing: -0.13em; line-height: 0.58; text-align: center; white-space: nowrap; }
+.footer-lockup { display: block; padding-top: clamp(78px, 10vw, 160px); }
+.footer-word { width: 100%; margin: 0 auto; padding-bottom: clamp(12px, 1.5vw, 24px); color: var(--text); font-size: clamp(4.5rem, 14.5vw, 18rem); font-weight: 900; letter-spacing: -0.13em; line-height: 0.68; text-align: center; white-space: nowrap; }
 
 .reveal { animation: reveal-up 0.78s cubic-bezier(0.22,1,0.36,1) both; }.delay-1 { animation-delay: 0.08s; }.delay-2 { animation-delay: 0.16s; }.delay-3 { animation-delay: 0.24s; }
 @keyframes reveal-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
